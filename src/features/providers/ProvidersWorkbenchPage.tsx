@@ -9,7 +9,6 @@ import { ProvidersHeader, type ProvidersHeaderSummary } from './components/Provi
 import { BrandTabs } from './components/BrandTabs';
 import { BrandPanel, type BrandPanelControls } from './components/BrandPanel';
 import { ProviderPicker } from './components/ProviderPicker';
-import { SponsorCampaignCard } from './components/SponsorCampaignCard';
 import { SponsorQuickStartPanel } from './components/SponsorQuickStartPanel';
 import {
   ProviderSheet,
@@ -65,7 +64,8 @@ const errorMessageOf = (err: unknown): string => (err instanceof Error ? err.mes
 export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPageProps = {}) {
   const { t, i18n } = useTranslation();
   const connectionStatus = useAuthStore((s) => s.connectionStatus);
-  const { showNotification, showConfirmation } = useNotificationStore();
+  const showNotification = useNotificationStore((state) => state.showNotification);
+  const showConfirmation = useNotificationStore((state) => state.showConfirmation);
   const domId = useId();
 
   const pageTransitionLayer = usePageTransitionLayer();
@@ -125,7 +125,7 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
   );
   const activeBrand: ProviderBrand =
     fixedBrand ??
-    (groups.some((group) => group.id === uiState.activeBrand)
+    (uiState.activeBrand && groups.some((group) => group.id === uiState.activeBrand)
       ? uiState.activeBrand
       : (connectedGroups[0]?.id ?? stripGroups[0]?.id ?? 'gemini'));
   const activeGroup = groups.find((group) => group.id === activeBrand) ?? groups[0] ?? null;
@@ -465,7 +465,6 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
         {header}
         {errorBanner}
         <div className={styles.quickStartStack}>
-          <SponsorCampaignCard />
           <SponsorQuickStartPanel
             resource={quickStartResource}
             workbench={workbench}
