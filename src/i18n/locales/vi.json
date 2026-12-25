@@ -487,6 +487,7 @@
     "fetch_all": "Lấy tất cả"
   },
   "google_ultra_quota": {
+    "monthly": "Hạn mức chung hằng tháng",
     "empty_title": "Không có File OAuth Google(SIWG)",
     "empty_desc": "Đăng nhập bằng Google(SIWG) OAuth để xem quota.",
     "idle": "Kiểm tra quota",
@@ -2109,6 +2110,7 @@
     },
     "providerNames": {
       "aiCodeMirror": "AIcodemirror",
+      "modelGo": "ModelGo",
       "gemini": "Gemini",
       "interactions": "Interactions API",
       "codex": "Codex",
@@ -2167,7 +2169,8 @@
         "aiCodeMirrorGlobal": "Tuyến toàn cầu được bảo vệ cao",
         "aiCodeMirrorDomestic": "Tuyến tối ưu cho Trung Quốc đại lục",
         "standard": "URL chuẩn",
-        "direct": "URL trực tiếp",
+        "apikeyFunGlobal": "Tăng tốc toàn cầu",
+        "apikeyFunMainland": "Tối ưu cho Trung Quốc đại lục",
         "domestic": "Tuyến Trung Quốc đại lục",
         "overseas": "Tuyến nước ngoài",
         "mainlandChina": "Trung Quốc đại lục (khuyến nghị)",
